@@ -1,0 +1,97 @@
+/* --- RESET & BASE STYLES --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevents annoying scrollbars */
+    background: #121212; /* Dark background just in case the camera loads slowly */
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* --- THE DRAWING LAYER --- */
+#output_canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Sits exactly one layer ABOVE the video feed */
+    transform: scaleX(-1); /* Flips the drawing horizontally so it acts like a mirror */
+}
+
+/* --- GLASSMORPHISM UI PANEL --- */
+.glass-panel {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10; /* Sits high up so your drawing lines go UNDER the panel, not over it */
+    
+    /* The Frosted Glass Math */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    
+    border-radius: 20px;
+    padding: 20px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.glass-panel h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- BUTTON STYLING --- */
+.glass-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px); /* Gives a nice little "lift" effect when hovered */
+}
+
+/* --- COLOR PICKER STYLING --- */
+.color-picker {
+    display: flex;
+    gap: 10px;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1); /* Makes the color pop out when hovered */
+}
+
+.color-swatch.active {
+    border: 2px solid white;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5); /* Adds a glowing ring to the selected color */
+}
